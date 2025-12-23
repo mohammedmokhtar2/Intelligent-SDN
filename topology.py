@@ -24,54 +24,20 @@ class SDNTopology(Topo):
         print ("Virtual Environment: Active")
         print ("="*60)
         
-        # # Create switches
-        # switches = {}
-        # for i in range(1, 7):
-        #     switches[i] = self.addSwitch('s%d' % i)
-        #     print ("Created Switch s%d" % i)
         
-        # # Create hosts with IP addresses
-        # hosts = {}
-        # for i in range(1, 7):
-        #     hosts[i] = self.addHost('h%d' % i,
-        #                            ip='10.0.0.%d/24' % i,
-        #                            mac='00:00:00:00:00:%02d' % i)
-        #     print ("Created Host h%d with IP 10.0.0.%d" % (i, i))
         
-        # # Connect hosts to switches
-        # self.addLink(hosts[1], switches[1])  # H1-S1
-        # self.addLink(hosts[2], switches[4])  # H2-S4
-        # self.addLink(hosts[3], switches[2])  # H3-S2
-        # self.addLink(hosts[4], switches[5])  # H4-S5
-        # self.addLink(hosts[5], switches[3])  # H5-S3
-        # self.addLink(hosts[6], switches[6])  # H6-S6
-        
-        # # Create network grid (all links 1 Gbps)
-        # # Top row: S1 - S2 - S3
-        # self.addLink(switches[1], switches[2], bw=1000)
-        # self.addLink(switches[2], switches[3], bw=1000)
-        
-        # # Bottom row: S4 - S5 - S6
-        # self.addLink(switches[4], switches[5], bw=1000)
-        # self.addLink(switches[5], switches[6], bw=1000)
-        
-        # # Vertical connections
-        # self.addLink(switches[1], switches[4], bw=1000)
-        # self.addLink(switches[2], switches[5], bw=1000)
-        # self.addLink(switches[3], switches[6], bw=1000)
-         # Create switches
         switches = {}
         for i in range(1, 7):
             switches[i] = self.addSwitch('s%d' % i)
         
-        # Create hosts
+        
         hosts = {}
         for i in range(1, 7):
             hosts[i] = self.addHost('h%d' % i,
                                    ip='10.0.0.%d/24' % i,
                                    mac='00:00:00:00:00:%02d' % i)
         
-        # Connect hosts to switches
+        
         self.addLink(hosts[1], switches[1])
         self.addLink(hosts[2], switches[4])
         self.addLink(hosts[3], switches[2])
@@ -79,22 +45,16 @@ class SDNTopology(Topo):
         self.addLink(hosts[5], switches[3])
         self.addLink(hosts[6], switches[6])
         
-        # Create network grid (all links 1 Gbps)
-        # Top row
+        
         self.addLink(switches[1], switches[2], bw=1000) # S1-S2
         self.addLink(switches[2], switches[3], bw=1000) # S2-S3
-        
-        # Bottom row
         self.addLink(switches[4], switches[5], bw=1000) # S4-S5
         self.addLink(switches[5], switches[6], bw=1000) # S5-S6
-        
-        # Vertical connections
         self.addLink(switches[1], switches[4], bw=1000) # S1-S4
         self.addLink(switches[2], switches[5], bw=1000) # S2-S5
         self.addLink(switches[3], switches[6], bw=1000) # S3-S6
         
-        # === NEW LINK FOR ALTERNATE PATH 2 ===
-        # Direct link from S4 to S6
+        
         self.addLink(switches[4], switches[6], bw=1000)
 
 
@@ -155,30 +115,6 @@ def run():
 
 if __name__ == '__main__':
     run()
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# chmod +x scripts/setup.sh
-# ./scripts/setup.sh
-
-
-
-# chmod +x scripts/run.sh
-# ./scripts/run.sh
 
 
 
